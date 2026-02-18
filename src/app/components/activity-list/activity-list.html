@@ -1,0 +1,15 @@
+<div class="container">
+    <h2>Activity Tracker</h2>
+
+    <div class="filters">
+        <input type="text" [(ngModel)]="searchText" placeholder="Search by type...">
+    </div>
+
+    <div class="list">
+        @for (activity of filteredActivities; track activity.id) {
+        <app-activity-card [activity]="activity" (delete)="deleteActivity($event)"></app-activity-card>
+        } @empty {
+        <p>No activities found.</p>
+        }
+    </div>
+</div>

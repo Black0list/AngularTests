@@ -1,0 +1,7 @@
+<div class="card" [style.backgroundColor]="getIntensityColor()">
+  <h3>{{ activity.type }}</h3>
+  <p>Duration: {{ activity.duration }} min</p>
+  <p>Calories: {{ activity.calories }} kcal</p>
+  <small>{{ activity.date }}</small>
+  <button (click)="onDelete()">Delete</button>
+</div>
