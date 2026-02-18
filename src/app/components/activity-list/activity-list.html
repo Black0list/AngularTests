@@ -9,6 +9,8 @@
         <input type="text" [(ngModel)]="searchText" placeholder="Search by type...">
     </div>
 
+    <app-fitness-stats [data]="activities$ | async"></app-fitness-stats>
+
     <div class="list">
         @for (activity of (activities$ | async); track activity.id) {
         <app-activity-card [activity]="activity" (delete)="deleteActivity($event)"></app-activity-card>

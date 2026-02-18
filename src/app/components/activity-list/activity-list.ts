@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Activity } from '../../models/activity.model';
 import { ActivityCard } from '../activity-card/activity-card';
+import { FitnessStats } from '../fitness-stats/fitness-stats';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivityService } from '../../services/activity';
@@ -10,7 +11,7 @@ import { Observable, catchError, of, tap } from 'rxjs';
 @Component({
   selector: 'app-activity-list',
   standalone: true,
-  imports: [CommonModule, ActivityCard, FormsModule],
+  imports: [CommonModule, ActivityCard, FitnessStats, FormsModule],
   templateUrl: './activity-list.html',
   styleUrl: './activity-list.css',
 })
