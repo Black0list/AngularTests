@@ -1,0 +1,28 @@
+{
+    "activities": [
+        {
+            "id": "1",
+            "type": "Running",
+            "duration": 30,
+            "calories": 300,
+            "intensity": "high",
+            "date": "2026-02-18"
+        },
+        {
+            "id": "2",
+            "type": "Yoga",
+            "duration": 45,
+            "calories": 150,
+            "intensity": "low",
+            "date": "2026-02-18"
+        },
+        {
+            "id": "3",
+            "type": "Cycling",
+            "duration": 60,
+            "calories": 400,
+            "intensity": "medium",
+            "date": "2026-02-18"
+        }
+    ]
+}

@@ -1,8 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { Activity } from '../../models/activity.model';
 import { ActivityCard } from '../activity-card/activity-card';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { ActivityService } from '../../services/activity';
+import { Observable, catchError, of } from 'rxjs';
 
 @Component({
   selector: 'app-activity-list',
@@ -11,22 +13,30 @@ import { FormsModule } from '@angular/forms';
   templateUrl: './activity-list.html',
   styleUrl: './activity-list.css',
 })
-export class ActivityList {
-  activities: Activity[] = [
-    { id: 1, type: 'Running', duration: 30, calories: 300, intensity: 'high', date: '2026-02-18' },
-    { id: 2, type: 'Yoga', duration: 45, calories: 150, intensity: 'low', date: '2026-02-18' },
-    { id: 3, type: 'Cycling', duration: 60, calories: 400, intensity: 'medium', date: '2026-02-18' },
-  ];
-
+export class ActivityList implements OnInit {
+  activities$: Observable<Activity[]> | undefined;
   searchText: string = '';
+  errorMessage: string = '';
 
-  get filteredActivities() {
-    return this.activities.filter(a =>
-      a.type.toLowerCase().includes(this.searchText.toLowerCase())
+  constructor(private activityService: ActivityService) { }
+
+  ngOnInit(): void {
+    this.loadActivities();
+  }
+
+  loadActivities() {
+    this.activities$ = this.activityService.getActivities().pipe(
+      catchError(err => {
+        this.errorMessage = 'Failed to load activities.';
+        return of([]);
+      })
     );
   }
 
   deleteActivity(id: number) {
-    this.activities = this.activities.filter(a => a.id !== id);
+    this.activityService.deleteActivity(id.toString()).subscribe({
+      next: () => this.loadActivities(),
+      error: () => this.errorMessage = 'Failed to delete activity.'
+    });
   }
 }
