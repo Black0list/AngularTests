@@ -1,0 +1,34 @@
+<div class="profile-container">
+    <h2>User Profile</h2>
+    <form [formGroup]="profileForm" (ngSubmit)="onSubmit()">
+        <div class="form-group">
+            <label>Name:</label>
+            <input type="text" formControlName="name">
+            <div *ngIf="profileForm.get('name')?.touched && profileForm.get('name')?.errors?.['required']"
+                class="error">
+                Name is required.
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Weight (kg):</label>
+            <input type="number" formControlName="weight">
+            <div *ngIf="profileForm.get('weight')?.touched && profileForm.get('weight')?.errors" class="error">
+                Weight must be between 30 and 250 kg.
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Calorie Goal:</label>
+            <input type="number" formControlName="calorieGoal">
+            <div *ngIf="profileForm.get('calorieGoal')?.touched" class="error">
+                <p *ngIf="profileForm.get('calorieGoal')?.errors?.['required']">Goal is required.</p>
+                <p *ngIf="profileForm.get('calorieGoal')?.errors?.['notMultipleOf50']">Goal must be a multiple of 50.
+                </p>
+                <p *ngIf="profileForm.get('calorieGoal')?.errors?.['belowBMR']">Goal must be at least 1200 kcal.</p>
+            </div>
+        </div>
+
+        <button type="submit" [disabled]="profileForm.invalid">Update Profile</button>
+    </form>
+</div>
