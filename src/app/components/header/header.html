@@ -1,0 +1,9 @@
+<header>
+    <div class="progress-container">
+        <span>Total Calories: {{ healthService.totalCalories$ | async }} / 2000 kcal</span>
+        <div class="progress-bar">
+            <div class="progress-fill" [style.width.%]="((healthService.totalCalories$ | async) || 0) / 2000 * 100">
+            </div>
+        </div>
+    </div>
+</header>

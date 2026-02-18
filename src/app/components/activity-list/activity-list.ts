@@ -4,7 +4,8 @@ import { ActivityCard } from '../activity-card/activity-card';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivityService } from '../../services/activity';
-import { Observable, catchError, of } from 'rxjs';
+import { HealthService } from '../../services/health';
+import { Observable, catchError, of, tap } from 'rxjs';
 
 @Component({
   selector: 'app-activity-list',
@@ -18,7 +19,10 @@ export class ActivityList implements OnInit {
   searchText: string = '';
   errorMessage: string = '';
 
-  constructor(private activityService: ActivityService) { }
+  constructor(
+    private activityService: ActivityService,
+    private healthService: HealthService
+  ) { }
 
   ngOnInit(): void {
     this.loadActivities();
@@ -26,6 +30,10 @@ export class ActivityList implements OnInit {
 
   loadActivities() {
     this.activities$ = this.activityService.getActivities().pipe(
+      tap(activities => {
+        const total = activities.reduce((sum, a) => sum + a.calories, 0);
+        this.healthService.setTotalCalories(total);
+      }),
       catchError(err => {
         this.errorMessage = 'Failed to load activities.';
         return of([]);
